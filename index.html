@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alex Juma | Product visualisation and design</title>
+<meta name="description" content="Portfolio of Alex Juma, a designer in Winnipeg, Canada. Project 01: a 52-second product film of the WP13GTA gas engine, modelled part by part from its assembly manual.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexjumaw99.github.io/portfolio/">
+<meta property="og:image" content="https://alexjumaw99.github.io/portfolio/assets/still-06.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Alex Juma | Product visualisation and design">
+<meta property="og:description" content="Project 01: a 13-litre gas engine, rebuilt from its service manual and taken apart on film.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F151C'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23F0B70E'/%3E%3Ctext x='10' y='52' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' fill='%23ECEEF0'%3EAJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a drawing sheet. Primer-grey paper on a 12-column grid; media sits in dark "bays";
+   a zone-ruled frame and an engineering title block open the page. */
+:root{
+  --paper:#ECEEF0; --panel:#F7F8F9; --ink:#0F151C; --ink-2:#47525E; --rule:#BFC6CD;
+  --blue:#1A56A8; --on-blue:#FFFFFF;
+  --signal:#F0B70E; --on-signal:#17130A;
+  /* bays hold film frames and stay dark in both themes */
+  --bay:#0A0E13; --bay-2:#141B22; --bay-ink:#E9EDF1; --bay-ink-2:#A3AEBA; --bay-rule:#2C3742;
+
+  --font-display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --font-text:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+  --t-hero:clamp(2.9rem,9vw,7.25rem);
+  --t-h2:clamp(2rem,4.4vw,3.4rem);
+  --t-h3:clamp(1.5rem,2.4vw,1.9rem);
+  --t-lede:clamp(1.125rem,1.5vw,1.3rem);
+  --t-body:1.0625rem;
+  --t-small:.9rem;
+  --t-micro:.75rem;
+
+  --gutter:clamp(16px,4vw,48px);
+  --gap:clamp(16px,2.4vw,32px);
+  --section:clamp(56px,9vw,128px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1217; --panel:#141B22; --ink:#E7EBEF; --ink-2:#9AA6B2; --rule:#2A343E;
+    --blue:#6AA6F0; --on-blue:#07121F; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1217; --panel:#141B22; --ink:#E7EBEF; --ink-2:#9AA6B2; --rule:#2A343E;
+  --blue:#6AA6F0; --on-blue:#07121F; color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-text);font-size:var(--t-body);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,video,svg{display:block;max-width:100%}
+img,video{height:auto}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[id]{scroll-margin-top:24px}
+
+.wrap{max-width:1296px;margin-inline:auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.label{font-family:var(--font-data);font-size:var(--t-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.prose{max-width:62ch}
+.prose p + p{margin-top:1em}
+
+/* ---------- header ---------- */
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-block:22px}
+.mark{font-family:var(--font-display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.top nav a{font-size:var(--t-small);font-weight:500;text-decoration:none;color:var(--ink-2);padding-block:6px;border-bottom:1px solid transparent}
+.top nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(20px,4vw,56px) var(--section)}
+.hero-kicker{display:flex;align-items:center;gap:10px}
+.hero-kicker::before{content:"";width:10px;height:10px;background:var(--signal);flex:none}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-hero);line-height:.9;letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance;margin-top:clamp(14px,2vw,24px);max-width:20ch}
+.hero-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:end;margin-top:clamp(20px,3vw,40px)}
+.hero-intro p{font-size:var(--t-lede);line-height:1.45;max-width:56ch}
+.hero-jump{justify-self:end;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.hero-jump:hover{color:var(--blue)}
+.hero-jump span{font-size:1.1em}
+
+.sheet{margin-top:clamp(28px,4vw,56px);border:1px solid var(--ink);background:var(--panel)}
+.zones{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-bottom:1px solid var(--ink);margin-left:28px}
+.zones span,.letters span{font-family:var(--font-data);font-size:.6875rem;color:var(--ink-2);display:grid;place-items:center}
+.zones span{height:22px;border-left:1px solid var(--ink)}
+.sheet-body{display:grid;grid-template-columns:28px minmax(0,1fr)}
+.letters{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));border-right:1px solid var(--ink)}
+.letters span + span{border-top:1px solid var(--ink)}
+.sheet-media{position:relative;background:var(--bay)}
+.sheet-media video{width:100%;aspect-ratio:1920/804;object-fit:cover}
+.loop-toggle{position:absolute;right:12px;bottom:12px;font-family:var(--font-data);font-size:var(--t-micro);letter-spacing:.06em;text-transform:uppercase;background:var(--bay);color:var(--bay-ink);border:1px solid var(--bay-rule);padding:8px 12px;cursor:pointer}
+.loop-toggle:hover{border-color:var(--bay-ink)}
+.sheet-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--ink)}
+.sheet-note{padding:14px 16px;font-size:var(--t-small);color:var(--ink-2);align-self:center;max-width:60ch;min-width:0}
+.tblock{display:grid;grid-template-columns:repeat(3,auto);border-left:1px solid var(--ink)}
+.tblock div{padding:8px 16px 9px;border-left:1px solid var(--rule);border-top:1px solid var(--rule);min-width:0}
+.tblock div:nth-child(-n+2){border-top:0}
+.tblock div:nth-child(1),.tblock div:nth-child(3),.tblock div:nth-child(6){border-left:0}
+.tblock .span2{grid-column:span 2}
+.tblock dt{font-family:var(--font-data);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.tblock dd{font-family:var(--font-display);font-weight:600;font-size:1.15rem;line-height:1.15;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+
+/* ---------- project head ---------- */
+.ruled::before{content:"";display:block;height:1px;background:var(--ink);margin-bottom:var(--section)}
+.project{padding-block:0 clamp(40px,6vw,72px)}
+.project h2,.sec-title{font-family:var(--font-display);font-weight:600;font-size:var(--t-h2);line-height:1.02;text-wrap:balance}
+.project h2{margin-top:14px;max-width:22ch}
+.project-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);margin-top:clamp(24px,4vw,48px);align-items:start}
+.project-grid .prose p:first-child{font-size:var(--t-lede);line-height:1.45}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--ink)}
+.facts dt,.facts dd{padding:11px 0;border-bottom:1px solid var(--rule)}
+.facts dt{padding-right:24px;font-family:var(--font-data);font-size:var(--t-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-top:14px}
+.facts dd{font-size:var(--t-small);font-variant-numeric:tabular-nums}
+
+/* ---------- film bay ---------- */
+.bay{background:var(--bay);color:var(--bay-ink)}
+.bay .label{color:var(--bay-ink-2)}
+.film{padding-block:clamp(40px,6vw,88px)}
+.film-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(16px,2.4vw,28px)}
+.film-head h3{font-family:var(--font-display);font-weight:600;font-size:var(--t-h3);line-height:1.1}
+.film-frame{position:relative}
+.film-frame::before,.film-frame::after{content:"";position:absolute;width:28px;height:28px;border:3px solid var(--signal);pointer-events:none}
+.film-frame::before{left:-10px;top:-10px;border-right:0;border-bottom:0}
+.film-frame::after{right:-10px;bottom:-10px;border-left:0;border-top:0}
+.film-frame video{width:100%;aspect-ratio:1920/804;background:var(--bay-2)}
+.shotbar{display:flex;gap:3px;margin-top:clamp(20px,3vw,32px)}
+.shotbar button{min-width:0;height:34px;border:0;background:var(--bay-2);color:var(--bay-ink-2);font-family:var(--font-data);font-size:var(--t-micro);cursor:pointer;padding:0}
+.shotbar button:hover{background:var(--bay-rule);color:var(--bay-ink)}
+.shotbar button.is-on{background:var(--signal);color:var(--on-signal)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 var(--gap);margin-top:14px}
+.shots button{display:grid;grid-template-columns:1.5em 3.2em minmax(0,1fr) auto;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bay-rule);padding:10px 0;cursor:pointer;font-size:var(--t-small);color:var(--bay-ink)}
+.shots button:hover .shot-name{text-decoration:underline;text-underline-offset:3px}
+.shots .n,.shots .tc,.shots .dur{font-family:var(--font-data);font-size:var(--t-micro);color:var(--bay-ink-2);font-variant-numeric:tabular-nums}
+.shots button.is-on .n{color:var(--signal)}
+.shots button.is-on .shot-name{font-weight:600}
+.film-desc{margin-top:22px;max-width:74ch;font-size:var(--t-small);color:var(--bay-ink-2)}
+.film-desc summary{cursor:pointer;width:fit-content;font-family:var(--font-data);font-size:var(--t-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--bay-ink)}
+.film-desc p{margin-top:10px}
+
+/* ---------- process ---------- */
+.process{padding-block:var(--section)}
+.sec-head{display:grid;gap:12px;margin-bottom:clamp(32px,5vw,64px)}
+.sec-head p:not(.label){max-width:62ch;color:var(--ink-2)}
+.steps{display:grid;gap:clamp(48px,7vw,96px)}
+.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,64px);align-items:start;border-top:1px solid var(--ink);padding-top:20px}
+.step-n{font-family:var(--font-data);font-size:var(--t-small);color:var(--blue);font-weight:500}
+.step h3{font-family:var(--font-display);font-weight:600;font-size:var(--t-h3);line-height:1.08;margin:6px 0 14px}
+.step-text p + p{margin-top:.9em}
+.step-text .aside{font-size:var(--t-small);color:var(--ink-2)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.shot{min-width:0}
+.shot img{width:100%;border:1px solid var(--rule);background:var(--bay)}
+figcaption{font-family:var(--font-data);font-size:var(--t-micro);line-height:1.5;color:var(--ink-2);margin-top:10px;max-width:60ch}
+.stack{display:grid;gap:var(--gap)}
+
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.doc{background:var(--panel);border:1px solid var(--rule);padding:18px 18px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.doc h4{margin:0;font-family:var(--font-display);font-weight:600;font-size:1.3rem;line-height:1.1}
+.doc p{font-size:var(--t-small);color:var(--ink-2)}
+.doc ul{display:grid;gap:4px;font-family:var(--font-data);font-size:var(--t-micro);color:var(--ink);border-top:1px solid var(--rule);padding-top:10px;font-variant-numeric:tabular-nums}
+.envelope-fig{border:1px solid var(--rule);background:var(--panel);padding:clamp(14px,2.4vw,28px)}
+.envelope-scroll{overflow-x:auto}
+.envelope{width:100%;min-width:300px;max-width:620px;margin-inline:auto;height:auto}
+.envelope .box{fill:none;stroke:var(--ink);stroke-width:1.25;stroke-dasharray:7 3 1.5 3}
+.envelope .dim,.envelope .ext{fill:none;stroke:var(--ink-2);stroke-width:.75}
+.envelope .tick{fill:none;stroke:var(--ink);stroke-width:1.25}
+.envelope .ctr{fill:none;stroke:var(--blue);stroke-width:.75;stroke-dasharray:12 3 2 3}
+.envelope text{font-family:var(--font-data);font-size:13px;fill:var(--ink)}
+.envelope text.view{font-size:10px;letter-spacing:.1em;fill:var(--ink-2)}
+
+/* ---------- frames ---------- */
+.frames-sec{padding-block:0 var(--section)}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.frames .wide{grid-column:1/-1}
+.frames img{width:100%;background:var(--bay)}
+
+/* ---------- about ---------- */
+.about{padding-block:0 var(--section)}
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about-grid .prose p:first-child{font-size:var(--t-lede);line-height:1.45}
+
+/* ---------- contact + footer ---------- */
+.contact{padding-block:clamp(48px,8vw,104px)}
+.contact h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-h2);line-height:.95;text-transform:uppercase;max-width:16ch;text-wrap:balance;margin-top:14px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--bay-rule)}
+.contact dt,.contact dd{padding:11px 0;border-bottom:1px solid var(--bay-rule)}
+.contact dt{padding-right:24px;font-family:var(--font-data);font-size:var(--t-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--bay-ink-2);padding-top:14px}
+.contact dd{font-size:var(--t-small);overflow-wrap:anywhere}
+.contact a{text-underline-offset:4px}
+.contact a:hover{color:var(--signal)}
+.foot{padding-block:22px 40px;display:grid;gap:10px}
+.foot p{font-size:var(--t-micro);line-height:1.6;color:var(--ink-2);max-width:96ch}
+.foot .label{color:var(--ink)}
+
+/* ---------- narrow ---------- */
+@media (max-width:860px){
+  .hero-intro,.project-grid,.about-grid,.contact-grid,.step{grid-template-columns:minmax(0,1fr)}
+  .hero-jump{justify-self:start}
+  .sheet-foot{grid-template-columns:minmax(0,1fr)}
+  .tblock{border-left:0;border-top:1px solid var(--ink);grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .zones{grid-template-columns:repeat(4,minmax(0,1fr));margin-left:0}
+  .zones span:nth-child(-n+4){display:none}
+  .zones span:nth-child(5){border-left:0}
+  .sheet-body{grid-template-columns:minmax(0,1fr)}
+  .letters{display:none}
+  .pair,.docs,.frames{grid-template-columns:minmax(0,1fr)}
+  .tblock dd{font-size:1rem}
+  .tblock div{padding-inline:10px}
+  .film-frame::before{left:-6px;top:-6px}
+  .film-frame::after{right:-6px;bottom:-6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="top">
+<header class="top wrap">
+  <a class="mark" href="#top">Alex Juma</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="label hero-kicker">Portfolio 2026 · Product visualisation and design</p>
+  <h1>Industrial products, made easy to read.</h1>
+  <div class="hero-intro">
+    <p>I'm Alex Juma, a designer in Winnipeg, Canada. I start from the documents a manufacturer already has (service manuals, spec sheets, CAD) and turn them into accurate films and stills for sales and marketing.</p>
+    <a class="hero-jump" href="#work">Project 01: WP13GTA engine film <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="sheet">
+    <div class="zones" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+    <div class="sheet-body">
+      <div class="letters" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
+      <div class="sheet-media">
+        <video id="hero-loop" autoplay muted loop playsinline preload="auto" poster="assets/still-06.jpg" width="1440" height="604" aria-label="Silent loop: the engine separates into 234 parts above its test stand, then reassembles.">
+          <source src="assets/loop.mp4" type="video/mp4">
+        </video>
+        <button class="loop-toggle" id="hero-toggle" type="button" aria-controls="hero-loop">Pause loop</button>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <p class="sheet-note">Exploded view from Project 01, looped forward and back. Modelled part by part in SolidCraft from the manufacturer's assembly manual, then lit, animated and rendered in Blender.</p>
+      <dl class="tblock">
+        <div><dt>Project</dt><dd>01</dd></div>
+        <div class="span2"><dt>Title</dt><dd>WP13GTA engine film</dd></div>
+        <div><dt>Drawn</dt><dd>A. Juma</dd></div>
+        <div><dt>Date</dt><dd>2026-11</dd></div>
+        <div><dt>Scale</dt><dd>NTS</dd></div>
+        <div><dt>Parts</dt><dd>234</dd></div>
+        <div><dt>Runtime</dt><dd>52 s</dd></div>
+        <div><dt>Sheet</dt><dd>1 of 1</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="project ruled wrap" id="work">
+  <p class="label">Project 01 · Self-initiated · November 2026</p>
+  <h2>A 13-litre gas engine, rebuilt from its service manual and taken apart on film</h2>
+  <div class="project-grid">
+    <div class="prose">
+      <p>Launch material for heavy equipment has to show what is inside the product, and it has to be right. I wanted to see how far a manufacturer's own paperwork could take a film.</p>
+      <p>Working from Weichai America's assembly manual and the PSI 13LT data sheet, I modelled the WP13GTA as 234 separate parts, built a test bay around it, and cut a 52-second film that walks around the engine, looks through it and pulls it apart.</p>
+    </div>
+    <dl class="facts">
+      <dt>Type</dt><dd>Self-initiated product film</dd>
+      <dt>Scope</dt><dd>Research, CAD modelling, set build, lighting, animation</dd>
+      <dt>Tools</dt><dd>SolidCraft, Blender 5.2 LTS</dd>
+      <dt>Model</dt><dd>234 parts, each a separate component</dd>
+      <dt>Output</dt><dd>52 s at 24 fps, 1920 × 1080, 2.39:1 picture</dd>
+      <dt>Sources</dt><dd>84-page assembly manual, one-page data sheet</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="bay film" id="film">
+  <div class="wrap">
+    <div class="film-head">
+      <h3>The film</h3>
+      <p class="label">52 seconds · 7 shots · with sound</p>
+    </div>
+    <div class="film-frame">
+      <video id="film-video" controls playsinline preload="metadata" poster="assets/still-01.jpg" width="1920" height="804" aria-label="WP13GTA engine film, 52 seconds">
+        <source src="assets/film.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="shotbar" aria-hidden="true">
+      <button type="button" tabindex="-1" data-t="0" data-shot="1" style="flex:5.5 1 0">1</button>
+      <button type="button" tabindex="-1" data-t="5.5" data-shot="2" style="flex:7 1 0">2</button>
+      <button type="button" tabindex="-1" data-t="12.5" data-shot="3" style="flex:3 1 0">3</button>
+      <button type="button" tabindex="-1" data-t="15.5" data-shot="4" style="flex:12 1 0">4</button>
+      <button type="button" tabindex="-1" data-t="27.5" data-shot="5" style="flex:11.4 1 0">5</button>
+      <button type="button" tabindex="-1" data-t="38.9" data-shot="6" style="flex:1.6 1 0">6</button>
+      <button type="button" tabindex="-1" data-t="40.5" data-shot="7" style="flex:11.5 1 0">7</button>
+    </div>
+    <ol class="shots" aria-label="Shot list. Select a shot to play the film from that point.">
+      <li><button type="button" data-t="0" data-shot="1"><span class="n">1</span><span class="tc">0:00</span><span class="shot-name">Dawn reveal and title</span><span class="dur">5.5 s</span></button></li>
+      <li><button type="button" data-t="5.5" data-shot="2"><span class="n">2</span><span class="tc">0:05</span><span class="shot-name">Walk-around</span><span class="dur">7.0 s</span></button></li>
+      <li><button type="button" data-t="12.5" data-shot="3"><span class="n">3</span><span class="tc">0:12</span><span class="shot-name">Pipework, close</span><span class="dur">3.0 s</span></button></li>
+      <li><button type="button" data-t="15.5" data-shot="4"><span class="n">4</span><span class="tc">0:15</span><span class="shot-name">Flywheel to x-ray</span><span class="dur">12.0 s</span></button></li>
+      <li><button type="button" data-t="27.5" data-shot="5"><span class="n">5</span><span class="tc">0:27</span><span class="shot-name">Exploded view</span><span class="dur">11.4 s</span></button></li>
+      <li><button type="button" data-t="38.9" data-shot="6"><span class="n">6</span><span class="tc">0:38</span><span class="shot-name">Reassembly</span><span class="dur">1.6 s</span></button></li>
+      <li><button type="button" data-t="40.5" data-shot="7"><span class="n">7</span><span class="tc">0:40</span><span class="shot-name">Pull-back and end card</span><span class="dur">11.5 s</span></button></li>
+    </ol>
+    <details class="film-desc">
+      <summary>Read a description of the film</summary>
+      <p>The film opens in a dark workshop. Morning light comes through factory windows and picks out the engine on a steel test stand, and the title “Weichai WP13GTA, 12.54 L, inline six, turbocharged gas” appears. The camera walks around the engine, then moves in close on the pipework and the flywheel. The engine turns translucent to show the crankshaft and pistons, with the firing order 1-5-3-6-2-4 on screen. Back in a wide view, the engine lifts apart into 234 separate parts that hang above the stand, then reassembles. The camera pulls back across the bay and the film ends on a title card: WP13GTA, modelled in SolidCraft, rendered in Blender.</p>
+    </details>
+  </div>
+</section>
+
+<section class="process wrap" id="process">
+  <div class="sec-head">
+    <h2 class="sec-title">How it was made</h2>
+    <p>Four stages, in the order I did them.</p>
+  </div>
+
+  <div class="steps">
+    <article class="step">
+      <div class="step-text">
+        <p class="step-n">01</p>
+        <h3>Read the documents</h3>
+        <p>Two documents set the brief. The assembly manual covers the engine system by system, with exploded views and numbered parts lists. It told me what the parts are and the order they come apart in.</p>
+        <p>The data sheet gave the overall envelope and the general arrangement of the package.</p>
+      </div>
+      <div class="stack">
+        <div class="docs">
+          <div class="doc">
+            <p class="label">Source A</p>
+            <h4>Assembly &amp; Disassembly Manual, Gas Engine, Model WP13GTA</h4>
+            <p>Weichai America Corp.</p>
+            <ul>
+              <li>84 pages</li>
+              <li>10 system chapters</li>
+              <li>40 exploded-view figures</li>
+              <li>Tolerance appendix</li>
+            </ul>
+          </div>
+          <div class="doc">
+            <p class="label">Source B</p>
+            <h4>13LT Natural Gas / Propane Engine data sheet, Rev B</h4>
+            <p>Power Solutions International, distributor edition</p>
+            <ul>
+              <li>1 page</li>
+              <li>Envelope 2136 × 1113 × 1350 mm</li>
+              <li>Dry weight 1,060 kg</li>
+              <li>Rotation CCW, viewed on flywheel</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="envelope-fig">
+          <div class="envelope-scroll">
+            <svg class="envelope" viewBox="0 0 440 214" role="img" aria-label="Overall envelope from the data sheet, drawn to scale: 2136 mm long, 1113 mm wide, 1350 mm high.">
+              <rect class="box" x="20" y="52" width="213.6" height="135"/>
+              <line class="ctr" x1="8" y1="119.5" x2="245.6" y2="119.5"/>
+              <line class="ext" x1="20" y1="47" x2="20" y2="24"/>
+              <line class="ext" x1="233.6" y1="47" x2="233.6" y2="24"/>
+              <line class="dim" x1="20" y1="30" x2="233.6" y2="30"/>
+              <path class="tick" d="M16 34l8-8M229.6 34l8-8"/>
+              <text x="126.8" y="21" text-anchor="middle">2136</text>
+              <line class="ext" x1="238.6" y1="52" x2="262" y2="52"/>
+              <line class="ext" x1="238.6" y1="187" x2="262" y2="187"/>
+              <line class="dim" x1="256" y1="52" x2="256" y2="187"/>
+              <path class="tick" d="M252 56l8-8M252 191l8-8"/>
+              <text transform="translate(268 119.5) rotate(90)" text-anchor="middle">1350</text>
+              <rect class="box" x="308" y="52" width="111.3" height="135"/>
+              <line class="ctr" x1="363.65" y1="40" x2="363.65" y2="197"/>
+              <line class="ext" x1="308" y1="47" x2="308" y2="24"/>
+              <line class="ext" x1="419.3" y1="47" x2="419.3" y2="24"/>
+              <line class="dim" x1="308" y1="30" x2="419.3" y2="30"/>
+              <path class="tick" d="M304 34l8-8M415.3 34l8-8"/>
+              <text x="363.65" y="21" text-anchor="middle">1113</text>
+              <text class="view" x="126.8" y="209" text-anchor="middle">SIDE</text>
+              <text class="view" x="363.65" y="209" text-anchor="middle">END</text>
+            </svg>
+          </div>
+          <figcaption>Package envelope from Source B, drawn to scale. Dimensions in millimetres.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="step-text">
+        <p class="step-n">02</p>
+        <h3>Model every part</h3>
+        <p>The engine is built in SolidCraft as an assembly of named components: starter, oil pan, dipstick tube, oil cooler cover, both oil filters, the ECU and its bracket, the intake manifold and the rest.</p>
+        <p>Every part is its own component. That takes longer to model, but the exploded view and the x-ray pass in the film both depend on it.</p>
+      </div>
+      <div class="stack">
+        <figure class="shot">
+          <img src="assets/cad-front.jpg" width="1310" height="776" loading="lazy" decoding="async" alt="SolidCraft assembly workspace showing the blue engine from the flywheel end, with radiator, charge pipes and air cleaner. The component browser lists parts by name.">
+          <figcaption>Flywheel end. The browser on the left lists each component by name.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/cad-rear.jpg" width="1310" height="776" loading="lazy" decoding="async" alt="The same assembly from the opposite side, showing the ECU on its bracket and the air cleaner.">
+          <figcaption>Opposite side, with the ECU on its bracket.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="step-text">
+        <p class="step-n">03</p>
+        <h3>Build the bay</h3>
+        <p>In Blender the model sits on a test stand inside a set built for it: Engine Test Bay 2, with a tool cart, drain pan, lockers and wall lettering. I wanted the engine somewhere you would actually find one.</p>
+        <p>One bank of windows lights the room, with haze in the air so the light reads as shafts.</p>
+        <p class="aside">The CAD comes in at 0.001 scale, millimetres to metres, so the set is built at real size around it.</p>
+      </div>
+      <div class="stack">
+        <figure class="shot">
+          <img src="assets/blender-set.jpg" width="1600" height="630" loading="lazy" decoding="async" alt="Blender viewport showing the engine on a steel test stand in a workshop set, with the object properties panel on the right and the timeline below.">
+          <figcaption>The set in the Blender viewport, with camera paths and light rigs visible.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/blender-exploded.jpg" width="1600" height="630" loading="lazy" decoding="async" alt="Blender viewport at frame 806 with the engine exploded into its parts above the test stand.">
+          <figcaption>Frame 806. The exploded view, staged in the same room.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="step-text">
+        <p class="step-n">04</p>
+        <h3>Cut the film</h3>
+        <p>The film has seven shots in 52 seconds: reveal, walk-around, close detail, x-ray, exploded view, reassembly and pull-back.</p>
+        <p>Four on-screen titles give the displacement, bore and stroke, firing order and part count. The last shot returns to the whole engine before the end card.</p>
+      </div>
+      <div class="pair">
+        <figure class="shot">
+          <img src="assets/still-05.jpg" width="1920" height="804" loading="lazy" decoding="async" alt="Film frame: the engine rendered as translucent glass, showing the crankshaft, pistons and pushrods, with the title Firing order 1-5-3-6-2-4.">
+          <figcaption>0:21 · X-ray pass with the firing-order title.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/still-01.jpg" width="1920" height="804" loading="lazy" decoding="async" alt="Film frame: the engine in silhouette on its test stand, lit by shafts of light from factory windows, with the title Weichai WP13GTA.">
+          <figcaption>0:03 · Opening title over the dawn reveal.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="frames-sec wrap" id="frames">
+  <div class="sec-head">
+    <h2 class="sec-title">Stills from the film</h2>
+  </div>
+  <div class="frames">
+    <figure class="wide">
+      <img src="assets/still-07.jpg" width="1920" height="804" loading="lazy" decoding="async" alt="The assembled engine in three-quarter view from the flywheel end, blue block and silver charge pipes, radiator behind.">
+      <figcaption>0:41 · Reassembled, three-quarter view.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/still-06.jpg" width="1920" height="804" loading="lazy" decoding="async" alt="The engine exploded vertically into its parts above the test stand, with the title 234 parts, still running.">
+      <figcaption>0:33 · Exploded view, 234 parts.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/still-02.jpg" width="1920" height="804" loading="lazy" decoding="async" alt="Side view of the engine on its stand, with a red tool cart and workshop shelving behind.">
+      <figcaption>0:07 · Walk-around.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/still-04.jpg" width="1920" height="804" loading="lazy" decoding="async" alt="Close view of the flywheel and its housing.">
+      <figcaption>0:17 · Flywheel.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/still-03.jpg" width="1920" height="804" loading="lazy" decoding="async" alt="Close view of pipework running past the fan and radiator.">
+      <figcaption>0:13 · Pipework, close.</figcaption>
+    </figure>
+    <figure class="wide">
+      <img src="assets/still-08.jpg" width="1920" height="804" loading="lazy" decoding="async" alt="Wide view of the whole workshop with the engine small in the frame and Engine Test Bay 2 lettered on the wall.">
+      <figcaption>0:46 · Pull-back across Engine Test Bay 2.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="about ruled wrap" id="about">
+  <div class="sec-head">
+    <h2 class="sec-title">About</h2>
+  </div>
+  <div class="about-grid">
+    <div class="prose">
+      <p>I'm a designer based in Winnipeg, Manitoba, with a degree in computer science.</p>
+      <p>I work in 3D, motion and layout, mostly on products that take some explaining.</p>
+    </div>
+    <dl class="facts">
+      <dt>Based in</dt><dd>Winnipeg, Manitoba, Canada (Central Time)</dd>
+      <dt>Tools</dt><dd>SolidCraft, Blender</dd>
+      <dt>Open to</dt><dd>Remote contract work</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<section class="bay contact" id="contact-details">
+  <div class="wrap contact-grid">
+    <div>
+        <h2>Open to remote contract work.</h2>
+    </div>
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:jumalex99@gmail.com">jumalex99@gmail.com</a></dd>
+      <dt>Phone</dt><dd><a href="tel:+14315886764">431-588-6764</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alex-juma-19708119b/">linkedin.com/in/alex-juma-19708119b</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/AlexJumaW99">github.com/AlexJumaW99</a></dd>
+      <dt>Based in</dt><dd>Winnipeg, Manitoba, Canada (Central Time)</dd>
+    </dl>
+  </div>
+</section>
+
+<footer class="foot wrap">
+  <p class="label">Alex Juma · Portfolio · Rev 2026-12</p>
+  <p>Project 01 is an independent study. It was not commissioned, reviewed or endorsed by Weichai, Weichai America Corp., Power Solutions International or Baudouin. Product and company names are used only to identify the subject and its source documents, and belong to their owners.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var loop=document.getElementById('hero-loop'),tog=document.getElementById('hero-toggle');
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function label(){tog.textContent=loop.paused?'Play loop':'Pause loop';}
+  if(still){loop.removeAttribute('autoplay');loop.pause();}
+  tog.addEventListener('click',function(){
+    if(loop.paused){var p=loop.play();if(p&&p.catch){p.catch(function(){});}}else{loop.pause();}
+  });
+  loop.addEventListener('play',label);loop.addEventListener('pause',label);label();
+
+  var film=document.getElementById('film-video');
+  var btns=[].slice.call(document.querySelectorAll('[data-shot]'));
+  var starts=[0,5.5,12.5,15.5,27.5,38.9,40.5];
+  function mark(t){
+    var k=0;for(var i=0;i<starts.length;i++){if(t>=starts[i]-0.01){k=i+1;}}
+    btns.forEach(function(b){b.classList.toggle('is-on',Number(b.getAttribute('data-shot'))===k);});
+  }
+  function go(t){
+    var seek=function(){film.currentTime=t+0.04;var p=film.play();if(p&&p.catch){p.catch(function(){});}};
+    if(film.readyState>=1){seek();}else{film.addEventListener('loadedmetadata',seek,{once:true});film.load();}
+    mark(t);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){go(parseFloat(b.getAttribute('data-t')));});});
+  film.addEventListener('timeupdate',function(){mark(film.currentTime);});
+})();
+</script>
+</body>
+</html>
